@@ -40,12 +40,12 @@ export default function Header({ logo }: { logo?: string }) {
           <div className="hidden flex-1 md:block">{search("search-desktop")}</div>
           <Link href="/cart" className="ml-auto inline-flex min-h-11 items-center rounded-full bg-neutral-900 px-5 text-sm font-semibold text-white hover:bg-neutral-700">Cart ({count})</Link>
         </div>
-        {/* On wide screens the category bar stays with the sticky bar, as before. */}
-        <nav aria-label="Categories" className={`${navClass} hidden lg:flex lg:flex-wrap lg:gap-x-4 lg:overflow-visible lg:[mask-image:none]`}>{categoryLinks}</nav>
+        {/* On wide screens (1280px and up, where all categories fit on one line) the category bar stays with the sticky bar. */}
+        <nav aria-label="Categories" className={`${navClass} hidden xl:flex xl:flex-wrap xl:gap-x-4 xl:overflow-visible xl:[mask-image:none]`}>{categoryLinks}</nav>
       </header>
       <div className="mx-auto max-w-7xl px-4 pb-1 pt-2 md:hidden">{search("search-mobile")}</div>
-      {/* Phones and tablets: the category list sits below, scrolls with the page, and fades on the right edge to show it moves sideways. */}
-      <nav aria-label="Categories" className={`${navClass} border-b border-neutral-200 bg-white lg:hidden`}>{categoryLinks}</nav>
+      {/* Phones, tablets and small laptops: the category list sits below, scrolls with the page, and fades on the right edge to show it moves sideways. */}
+      <nav aria-label="Categories" className={`${navClass} border-b border-neutral-200 bg-white xl:hidden`}>{categoryLinks}</nav>
     </>
   );
 }
