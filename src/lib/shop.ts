@@ -1,5 +1,5 @@
 // Client-safe shared types and helpers.
-export type Category = { slug: string; name: string; blurb: string };
+export type Category = { slug: string; name: string; blurb: string; guide?: string[] }; // guide: short buying advice shown under the products
 export type Product = {
   slug: string; name: string; brand: string; category: string;
   price: number; mrp: number; stock: number; featured?: boolean;
@@ -10,15 +10,41 @@ export type Product = {
 };
 
 export const categories: Category[] = [
-  { slug: "mobile-phones", name: "Mobile Phones", blurb: "Smartphones and keypad phones" },
-  { slug: "smartwatches", name: "Smartwatches", blurb: "Bluetooth calling & fitness watches" },
-  { slug: "chargers-cables", name: "Chargers & Cables", blurb: "Fast chargers, car chargers, cables" },
-  { slug: "wireless-audio", name: "Wireless Audio", blurb: "TWS earbuds & neckbands" },
-  { slug: "wired-earphones", name: "Wired Earphones", blurb: "Earphones with mic" },
-  { slug: "home-kitchen", name: "Home & Kitchen", blurb: "Induction stoves and infrared cooktops" },
-  { slug: "solar-lights", name: "Solar Lights", blurb: "Rechargeable solar flood lights" },
-  { slug: "smart-gadgets", name: "Smart Gadgets", blurb: "AI recorders and home appliances" },
-  { slug: "speakers-powerbanks", name: "Speakers & Power Banks", blurb: "Bluetooth speakers and power banks" },
+  { slug: "mobile-phones", name: "Mobile Phones", blurb: "Smartphones and keypad phones", guide: [
+    "Poorvitha Mobiles sells smartphones and keypad (feature) phones from itel, Ringme and Snexian, with delivery across India from our shop in Bangalore.",
+    "For a smartphone, compare RAM and storage, battery capacity, display size and camera. A keypad phone is a good simple phone for elders or a backup phone, with long battery life, a loud speaker and an easy keypad.",
+    "Phones carry the manufacturer's warranty. You can pay online, or choose Cash on Delivery on smaller orders. Not sure which phone to pick? Call us or message us on WhatsApp.",
+  ] },
+  { slug: "smartwatches", name: "Smartwatches", blurb: "Bluetooth calling & fitness watches", guide: [
+    "Smartwatches here include Bluetooth calling watches and fitness watches from itel, Oraimo and Noise. They show calls and messages on your wrist and can track steps, heart rate and sleep.",
+    "Before you buy, check the display type and size, battery life, water resistance and whether the watch works with your phone (Android or iPhone). Read each product page for the exact features.",
+  ] },
+  { slug: "chargers-cables", name: "Chargers & Cables", blurb: "Fast chargers, car chargers, cables", guide: [
+    "Pick a charger that matches your phone: check the wattage and the port type (USB-A or Type-C). A cable should support the same charging power as the charger to get fast charging.",
+    "Type-C to Type-C cables suit newer phones and many laptops. Car chargers charge your phone on the move. Use brand cables and chargers, as poor-quality ones can heat up or charge slowly.",
+  ] },
+  { slug: "wireless-audio", name: "Wireless Audio", blurb: "TWS earbuds & neckbands", guide: [
+    "TWS earbuds are fully wireless and charge in a small case. Neckbands sit around your neck and usually give longer playtime.",
+    "Compare playtime, Bluetooth version, call quality (ENC) or noise cancellation (ANC), and water resistance. All products here are from brands we sell with warranty.",
+  ] },
+  { slug: "wired-earphones", name: "Wired Earphones", blurb: "Earphones with mic", guide: [
+    "Wired earphones need no charging and work every time you plug them in. Check which port your phone has, a 3.5 mm jack or a Type-C port, before you buy. Choose a model with a microphone if you take calls.",
+  ] },
+  { slug: "home-kitchen", name: "Home & Kitchen", blurb: "Induction stoves and infrared cooktops", guide: [
+    "Induction stoves heat the pan directly and need flat, magnetic-base cookware. Infrared cooktops work with a wider range of cookware. Compare power in watts, cooking modes and safety features such as auto shut-off.",
+    "Home appliances carry the manufacturer's warranty. Ask us if you want help choosing.",
+  ] },
+  { slug: "solar-lights", name: "Solar Lights", blurb: "Rechargeable solar flood lights", guide: [
+    "Solar flood lights charge from sunlight during the day and light up at night, so there is no electricity bill. Put the panel where it gets direct sun for most of the day.",
+    "Compare the panel size, battery capacity, light output and how many hours the light works after a full charge.",
+  ] },
+  { slug: "smart-gadgets", name: "Smart Gadgets", blurb: "AI recorders and home appliances", guide: [
+    "A mix of smart devices and home appliances, such as AI voice recorders and washing machines. Open a product to see its features, and call or message us if you want help choosing.",
+  ] },
+  { slug: "speakers-powerbanks", name: "Speakers & Power Banks", blurb: "Bluetooth speakers and power banks", guide: [
+    "For a Bluetooth speaker, compare power output, battery life and water resistance. For a power bank, the capacity in mAh tells you roughly how many times it can charge your phone.",
+    "Choose a power bank whose output matches your phone's charging speed, and check its size and weight if you carry it every day.",
+  ] },
 ];
 
 export const getCategory = (slug: string) => categories.find((c) => c.slug === slug);

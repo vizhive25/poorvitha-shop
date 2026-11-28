@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const c = getCategory((await params).slug);
-  return c ? { title: c.name, description: `Buy ${c.name.toLowerCase()} online at Poorvitha Mobiles. ${c.blurb}.` } : {};
+  return c ? { title: c.name, description: `Buy ${c.name.toLowerCase()} online at Poorvitha Mobiles, Bangalore. ${c.blurb}. Genuine products, delivery across India.` } : {};
 }
 
 export default async function CategoryPage({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: Promise<{ sort?: string; brand?: string; page?: string }> }) {
@@ -26,6 +26,12 @@ export default async function CategoryPage({ params, searchParams }: { params: P
       <h1 className="text-3xl font-extrabold tracking-tight">{c.name}</h1>
       <p className="mb-6 mt-1 text-sm text-neutral-500">{all.length} products · {c.blurb}</p>
       <Listing basePath={`/category/${c.slug}`} params={{ sort, brand: b, page }} brands={brands} items={items} />
+      {c.guide && (
+        <section className="mt-14 max-w-3xl space-y-3 border-t border-neutral-200 pt-8">
+          <h2 className="text-xl font-extrabold tracking-tight">{c.name}: what to look for</h2>
+          {c.guide.map((t) => <p key={t} className="text-neutral-600">{t}</p>)}
+        </section>
+      )}
     </div>
   );
 }

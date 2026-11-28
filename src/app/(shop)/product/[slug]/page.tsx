@@ -20,8 +20,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const full = `${p.name} – ${feats}.`;
   const description = (full.length + tail.length > 160 ? full.slice(0, 160 - tail.length - 1).replace(/[\s,–-]+\S*$/, "") + "…" : full) + tail;
   const image = p.images?.[0];
+  // "Name | Poorvitha Mobiles" is cut off by Google above ~60 characters: long names drop the shop name, very long ones are shortened.
+  const withShop = `${p.name} | ${site.name}`;
+  const title = withShop.length <= 60 ? p.name : { absolute: p.name.length <= 60 ? p.name : p.name.slice(0, 57).replace(/\s+\S*$/, "") + "…" };
   return {
-    title: p.name,
+    title,
     description,
     // Share previews (WhatsApp, Instagram, Facebook) show this product, not the shop logo.
     openGraph: { type: "website", siteName: site.name, locale: "en_IN", title: p.name, description, url: `/product/${p.slug}`, ...(image ? { images: [{ url: image, alt: p.name }] } : {}) },
