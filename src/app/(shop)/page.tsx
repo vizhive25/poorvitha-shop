@@ -40,7 +40,7 @@ export default async function Home() {
 
       <Reveal>
         <div className="grid grid-cols-2 divide-x divide-y divide-neutral-200 overflow-hidden rounded-2xl border border-neutral-200 text-center text-sm font-medium md:grid-cols-4 md:divide-y-0">
-          {[["Free delivery", `On orders above ₹${site.freeShippingAbove}`], ["Cash on Delivery", "Pay when it arrives"], ["Brand warranty", "Genuine products"], ["Easy replacement", "7 days for defects"]].map(([t, d]) => (
+          {[["Free delivery", `On orders above ₹${site.freeShippingAbove}`], ["Cash on Delivery", `Pay on arrival, orders up to ₹${site.codMax.toLocaleString("en-IN")}`], ["Brand warranty", "Genuine products"], ["Easy replacement", "7 days for defects"]].map(([t, d]) => (
             <div key={t} className="p-4"><p className="font-semibold">{t}</p><p className="mt-0.5 text-xs font-normal text-neutral-500">{d}</p></div>
           ))}
         </div>

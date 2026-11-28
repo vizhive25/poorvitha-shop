@@ -46,8 +46,8 @@ export default function CartPage() {
         <Link href="/checkout" className="mt-4 block rounded-full bg-neutral-900 py-3 text-center font-semibold text-white hover:bg-neutral-700">Proceed to checkout</Link>
         <ul className="mt-4 space-y-1 text-xs text-neutral-600">
           <li>Dispatched in 1–2 business days, delivered in 3–7 business days.</li>
-          <li>Pay online, or Cash on Delivery on smaller orders.</li>
-          <li>7-day replacement for defective items. <Link href="/info/return-policy" className="underline">Returns policy</Link></li>
+          <li>Pay online, or Cash on Delivery on orders up to {inr(site.codMax)}.</li>
+          <li>7-day replacement for defective items. <Link href="/info/return-policy" className="inline-block py-1.5 underline">Returns policy</Link></li>
         </ul>
       </aside>
     </div>

@@ -3,7 +3,7 @@ import Link from "next/link";
 import NotFoundContent from "@/components/NotFoundContent";
 import { site } from "@/config/site";
 
-export const metadata: Metadata = { title: "Page not found", robots: { index: false } };
+export const metadata: Metadata = { title: "Page not found", robots: { index: false }, alternates: {} };
 
 // Site-wide fallback (pages outside the shop layout, such as unknown top-level addresses).
 export default function NotFound() {

@@ -14,6 +14,7 @@
 
 
 html{scroll-padding-top:5rem;scroll-padding-bottom:6rem} /* keeps focused items clear of the sticky header and bottom bars */
+::placeholder{color:#6b6b6b;opacity:1} /* 4.6:1 on the light field backgrounds */
 .no-scrollbar{scrollbar-width:none}
 .no-scrollbar::-webkit-scrollbar{display:none}
 .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}

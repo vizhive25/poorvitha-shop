@@ -60,7 +60,7 @@ export async function POST(req: Request) {
       const shipping = subtotal >= site.freeShippingAbove ? 0 : site.shippingFee;
       total = subtotal + shipping;
       if (!online && site.codMax > 0 && total > site.codMax)
-        throw new OrderError(`Cash on Delivery is available for orders up to ₹${site.codMax}. Please pay online for this order.`);
+        throw new OrderError(razorpayEnabled() ? `Cash on Delivery is available for orders up to ₹${site.codMax}. Please pay online for this order.` : `Orders above ₹${site.codMax} can't be placed online yet. Please call or WhatsApp us on ${site.phone} to order.`);
       await tx.order.create({
         data: {
           orderId, ...customer, subtotal, shipping, total, items: JSON.stringify(items), notes: "",

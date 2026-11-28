@@ -27,6 +27,7 @@ export default function Checkout() {
 
   const [codMax, setCodMax] = useState(0);              // 0 = no limit
   const codBlocked = codMax > 0 && total > codMax;
+  const orderBlocked = codBlocked && !online; // above the COD limit while online payment is closed
 
   useEffect(() => {
     fetch("/api/config").then((r) => r.json()).then((d) => { setCodMax(Number(d.codMax) || 0); if (d.onlinePayments) { setOnline(true); setMethod("ONLINE"); } }).catch(() => {});
@@ -99,10 +100,11 @@ export default function Checkout() {
         <fieldset disabled={!!pending} className="space-y-2 rounded-2xl bg-neutral-100 p-4 text-sm">
           <legend className="px-1 font-semibold">Payment</legend>
           {online && (
-            <label className="flex items-center gap-2"><input type="radio" name="payment" checked={method === "ONLINE"} onChange={() => setMethod("ONLINE")} /> Pay online <span className="text-neutral-500">(UPI, cards, net banking, wallets)</span></label>
+            <label className="flex items-center gap-2"><input type="radio" name="payment" checked={method === "ONLINE"} onChange={() => setMethod("ONLINE")} /> Pay online <span className="text-neutral-600">(UPI, cards, net banking, wallets)</span></label>
           )}
-          <label className={`flex items-center gap-2 ${codBlocked ? "text-neutral-400" : ""}`}><input type="radio" name="payment" disabled={codBlocked} checked={method === "COD"} onChange={() => setMethod("COD")} /> Cash on Delivery{codBlocked && <span className="text-xs">(available up to {inr(codMax)}; please pay online for this order)</span>}</label>
-          {!online && <p className="text-xs text-neutral-500">Online payment is currently unavailable.</p>}
+          <label className={`flex items-center gap-2 ${codBlocked ? "text-neutral-600" : ""}`}><input type="radio" name="payment" disabled={codBlocked} checked={method === "COD"} onChange={() => setMethod("COD")} /> Cash on Delivery{codBlocked && <span className="text-xs">(available up to {inr(codMax)}; please pay online for this order)</span>}</label>
+          {!online && <p className="text-xs text-neutral-600">Online payment is not open yet; Cash on Delivery is available.</p>}
+          {orderBlocked && <p role="alert" className="rounded-lg bg-amber-50 p-3 text-xs text-amber-900">This order is above the Cash on Delivery limit of {inr(codMax)}, and online payment is not open yet. Please call or WhatsApp us on {site.phone} to place it, or reduce the cart.</p>}
         </fieldset>
         {pending && <p className="rounded bg-amber-50 p-3 text-sm text-amber-900">Order {pending.orderId} is waiting for payment. Items are held for 30 minutes.</p>}
         {err && <p role="alert" className="text-sm text-red-600">{err}</p>}
@@ -112,13 +114,13 @@ export default function Checkout() {
         <ul className="mt-2 space-y-1">{lines.map((l) => <li key={l.slug} className="flex justify-between gap-2"><span>{l.name} × {l.qty}</span><span>{inr(l.price * l.qty)}</span></li>)}</ul>
         <div className="mt-3 flex justify-between"><span>Shipping</span><span>{shipping ? inr(shipping) : "Free"}</span></div>
         <div className="flex justify-between border-t pt-2 text-base font-bold"><span>Total ({inr(subtotal)} + shipping)</span><span>{inr(total)}</span></div>
-        <button disabled={busy} className="mt-4 hidden w-full rounded-full bg-neutral-900 py-3 font-semibold text-white hover:bg-neutral-700 disabled:bg-neutral-400 md:block">
+        <button disabled={busy || orderBlocked} className="mt-4 hidden w-full rounded-full bg-neutral-900 py-3 font-semibold text-white hover:bg-neutral-700 disabled:bg-neutral-400 md:block">
           {busy ? "Please wait…" : pending ? "Retry payment" : method === "ONLINE" ? `Pay ${inr(total)}` : "Place order"}
         </button>
       </aside>
       {/* Phones: the main button stays at the bottom of the screen while filling in the form. */}
       <div className="fixed inset-x-0 bottom-0 z-40 border-t border-neutral-200 bg-white/95 px-4 py-3 backdrop-blur md:hidden" style={{ paddingBottom: "max(0.75rem, env(safe-area-inset-bottom))" }}>
-        <button disabled={busy} className="min-h-12 w-full rounded-full bg-neutral-900 font-semibold text-white hover:bg-neutral-700 disabled:bg-neutral-400">
+        <button disabled={busy || orderBlocked} className="min-h-12 w-full rounded-full bg-neutral-900 font-semibold text-white hover:bg-neutral-700 disabled:bg-neutral-400">
           {busy ? "Please wait…" : pending ? "Retry payment" : method === "ONLINE" ? `Pay ${inr(total)}` : `Place order · ${inr(total)}`}
         </button>
       </div>

@@ -30,12 +30,12 @@ export default function Listing({ basePath, params, brands, items }: { basePath:
     <div>
       <div className="mb-3 flex flex-wrap items-center gap-2" aria-label="Sort">
         <span className="mr-1 text-sm text-neutral-500">Sort:</span>
-        {SORTS.map(([v, l]) => <Link key={v} href={href({ sort: v, page: "1" })} className={pill((params.sort ?? "") === v)} aria-current={(params.sort ?? "") === v}>{l}</Link>)}
+        {SORTS.map(([v, l]) => <Link prefetch={false} key={v} href={href({ sort: v, page: "1" })} className={pill((params.sort ?? "") === v)} aria-current={(params.sort ?? "") === v}>{l}</Link>)}
       </div>
       {brands.length > 1 && (
         <div className="no-scrollbar mb-5 flex gap-2 overflow-x-auto pb-1" aria-label="Brands">
-          <Link href={href({ brand: "", page: "1" })} className={`${pill(!params.brand)} shrink-0`}>All brands</Link>
-          {brands.map((b) => <Link key={b} href={href({ brand: b, page: "1" })} className={`${pill(params.brand === b)} shrink-0`}>{b}</Link>)}
+          <Link prefetch={false} href={href({ brand: "", page: "1" })} className={`${pill(!params.brand)} shrink-0`}>All brands</Link>
+          {brands.map((b) => <Link prefetch={false} key={b} href={href({ brand: b, page: "1" })} className={`${pill(params.brand === b)} shrink-0`}>{b}</Link>)}
         </div>
       )}
 
@@ -44,7 +44,7 @@ export default function Listing({ basePath, params, brands, items }: { basePath:
           <p className="text-lg font-semibold">{params.q ? `No products match “${params.q}”` : "No products found"}</p>
           <p className="mt-1 text-sm text-neutral-600">Try a shorter word, another spelling, or browse a category.</p>
           <div className="mt-4 flex flex-wrap justify-center gap-2">
-            {categories.map((c) => <Link key={c.slug} href={`/category/${c.slug}`} className={pill(false)}>{c.name}</Link>)}
+            {categories.map((c) => <Link prefetch={false} key={c.slug} href={`/category/${c.slug}`} className={pill(false)}>{c.name}</Link>)}
           </div>
           <p className="mt-5 text-sm">Can&apos;t find it? We&apos;ll try to get it for you.</p>
           <a href={ask} target="_blank" rel="noopener noreferrer" className="mt-2 inline-block rounded-full bg-neutral-900 px-5 py-2.5 font-semibold text-white hover:bg-neutral-700">Ask on WhatsApp</a>

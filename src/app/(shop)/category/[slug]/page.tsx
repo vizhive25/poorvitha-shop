@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { getCategory } from "@/lib/shop";
 import { listProducts } from "@/lib/catalog";
 import Listing from "@/components/Listing";
@@ -12,7 +12,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 }
 
 export default async function CategoryPage({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: Promise<{ sort?: string; brand?: string; page?: string }> }) {
-  const c = getCategory((await params).slug);
+  const { slug } = await params;
+  if (slug !== slug.toLowerCase()) permanentRedirect(`/category/${slug.toLowerCase()}`);
+  const c = getCategory(slug);
   if (!c) notFound();
   const { sort = "", brand = "", page = "1" } = await searchParams;
   const all = await listProducts({ category: c.slug });

@@ -19,7 +19,7 @@ export const site = {
   mapsUrl: "https://maps.app.goo.gl/TT69yYfzMLm3wYAr9",
   grievanceOfficer: "Ravi, Customer Care Officer, Poorvitha Mobiles",
   // Largest order (₹) allowed as Cash on Delivery; bigger orders must be paid online. 0 = no limit. Override with COD_MAX_AMOUNT.
-  codMax: Number(process.env.COD_MAX_AMOUNT ?? 3000),
+  codMax: Number(process.env.NEXT_PUBLIC_COD_MAX_AMOUNT ?? process.env.COD_MAX_AMOUNT ?? 3000),
   freeShippingAbove: 499,
   shippingFee: 49,
 };

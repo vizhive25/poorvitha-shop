@@ -27,7 +27,7 @@ const pages: Record<string, { title: string; body: string[] }> = {
     "## Dispatch and delivery time",
     "Orders are usually dispatched within 1–2 business days after confirmation. Delivery typically takes 3–7 business days after dispatch, depending on your location. These are estimates; delays can occur because of courier issues, weather, public holidays or events beyond our control.",
     "## Cash on Delivery",
-    "We may call or message you to confirm a Cash on Delivery order before dispatch. If we cannot reach you or you decline to confirm, the order may be cancelled. Please keep the exact amount ready at delivery.",
+    `Cash on Delivery is available on orders up to ₹${site.codMax.toLocaleString("en-IN")}; larger orders must be paid online. We may call or message you to confirm a Cash on Delivery order before dispatch. If we cannot reach you or you decline to confirm, the order may be cancelled. Please keep the exact amount ready at delivery.`,
     "## Tracking",
     "Once your order is shipped you will receive an email (if you gave one) and can track it at /track using your order ID.",
     "## Receiving your parcel",
@@ -105,9 +105,20 @@ const pages: Record<string, { title: string; body: string[] }> = {
     "You may also approach the National Consumer Helpline (1915) or consumerhelpline.gov.in."] },
 };
 
+const descriptions: Record<string, string> = {
+  about: "About Poorvitha Mobiles, a Bengaluru retail store for mobile phones, accessories, smartwatches and audio, with seller and GST details.",
+  contact: "Contact Poorvitha Mobiles: phone numbers, email, shop address in K.P Agrahara, Bengaluru, and opening hours.",
+  "shipping-policy": "Shipping policy: delivery across India, charges, dispatch and delivery times, Cash on Delivery limit and how to check your parcel.",
+  "return-policy": "Returns, refunds and cancellation policy: 7-day replacement for defects, how refunds work and when an order can be cancelled.",
+  warranty: "Warranty information for products sold by Poorvitha Mobiles: manufacturer warranty, what is covered and what is not.",
+  "privacy-policy": "Privacy policy: what Poorvitha Mobiles collects, why, who it is shared with, and your rights over your data.",
+  terms: "Terms and conditions for shopping at Poorvitha Mobiles: orders, prices, payment, liability and governing law.",
+  grievance: "Grievance redressal: how to complain to the Poorvitha Mobiles grievance officer and when you can expect a reply.",
+};
+
 export const generateStaticParams = () => Object.keys(pages).map((page) => ({ page }));
 export async function generateMetadata({ params }: { params: Promise<{ page: string }> }): Promise<Metadata> {
-  const p = pages[(await params).page]; return p ? { title: p.title } : {};
+  const slug = (await params).page; const p = pages[slug]; return p ? { title: p.title, description: descriptions[slug] } : {};
 }
 export default async function Info({ params }: { params: Promise<{ page: string }> }) {
   const p = pages[(await params).page];

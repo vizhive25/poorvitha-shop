@@ -24,19 +24,19 @@ export default function ProductCard({ p }: { p: Product }) {
   const off = p.priceOnRequest ? 0 : Math.round(((p.mrp - p.price) / p.mrp) * 100);
   return (
     <div className="group flex flex-col">
-      <Link href={`/product/${p.slug}`} className="relative block overflow-hidden rounded-2xl bg-neutral-100">
+      <Link prefetch={false} href={`/product/${p.slug}`} className="relative block overflow-hidden rounded-2xl bg-neutral-100">
         <ProductImage p={p} small className="rounded-none bg-transparent mix-blend-multiply transition duration-300 group-hover:scale-105" />
         {off > 0 && <span className="absolute left-2 top-2 rounded-full bg-neutral-900 px-2 py-0.5 text-[11px] font-semibold text-white">{off}% off</span>}
         {!p.priceOnRequest && p.stock < 1 && <span className="absolute right-2 top-2 rounded-full bg-white px-2 py-0.5 text-[11px] font-semibold text-neutral-600">Sold out</span>}
       </Link>
       <p className="mt-3 text-[11px] font-medium uppercase tracking-widest text-neutral-500">{p.brand}</p>
-      <Link href={`/product/${p.slug}`} className="line-clamp-2 min-h-10 text-sm font-medium leading-snug text-neutral-900 hover:underline">{p.name}</Link>
+      <Link prefetch={false} href={`/product/${p.slug}`} className="line-clamp-2 min-h-10 text-sm font-medium leading-snug text-neutral-900 hover:underline">{p.name}</Link>
       <div className="mt-1.5 flex items-baseline gap-2">
         <span className="text-base font-bold tracking-tight">{p.priceOnRequest ? "Price on request" : inr(p.price)}</span>
         {off > 0 && <span className="text-xs text-neutral-500 line-through">{inr(p.mrp)}</span>}
       </div>
       {p.priceOnRequest ? (
-        <Link href={`/product/${p.slug}`} className="mt-3 flex min-h-11 items-center justify-center rounded-full border border-neutral-900 px-3 py-2 text-center text-sm font-semibold text-neutral-900 hover:bg-neutral-900 hover:text-white">Enquire</Link>
+        <Link prefetch={false} href={`/product/${p.slug}`} className="mt-3 flex min-h-11 items-center justify-center rounded-full border border-neutral-900 px-3 py-2 text-center text-sm font-semibold text-neutral-900 hover:bg-neutral-900 hover:text-white">Enquire</Link>
       ) : <button onClick={() => add(p)} disabled={p.stock < 1}
         className="mt-3 min-h-11 rounded-full bg-neutral-900 px-3 py-2 text-sm font-semibold text-white transition hover:bg-neutral-700 disabled:bg-neutral-200 disabled:text-neutral-500">
         {p.stock < 1 ? "Out of stock" : "Add to cart"}

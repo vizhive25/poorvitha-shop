@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
+import { razorpayEnabled } from "@/lib/razorpay";
 import { getCategory, inr, videoEmbed } from "@/lib/shop";
 import { getProductBySlug } from "@/lib/catalog";
 import Gallery from "@/components/Gallery";
@@ -29,8 +30,17 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 }
 
 export default async function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
-  const p = await getProductBySlug((await params).slug);
+  const { slug } = await params;
+  if (slug !== slug.toLowerCase()) permanentRedirect(`/product/${slug.toLowerCase()}`); // one address per product
+  const p = await getProductBySlug(slug);
   if (!p) notFound();
+  const online = razorpayEnabled();
+  const limit = site.codMax.toLocaleString("en-IN");
+  const aboveCod = site.codMax > 0 && !p.priceOnRequest && p.price > site.codMax;
+  const needsCall = aboveCod && !online; // too big for Cash on Delivery, and online payment is not open yet
+  const payText = needsCall ? "Online payment opens soon. Please call or WhatsApp us to order this item."
+    : aboveCod ? `Pay online (UPI, cards, net banking). Cash on Delivery is for orders up to ₹${limit}.`
+    : online ? `UPI, cards, net banking, or Cash on Delivery (orders up to ₹${limit})` : `Cash on Delivery (orders up to ₹${limit})`;
   const cat = getCategory(p.category);
   const off = !p.priceOnRequest && p.mrp > p.price;
   const ld = {
@@ -59,9 +69,9 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           <ul className="mt-4 list-disc space-y-1 pl-5">{p.highlights.map((h) => <li key={h}>{h}</li>)}</ul>
           <p className="mt-4 text-neutral-600">{p.description}</p>
           <p className={`mt-3 text-sm font-medium ${p.stock > 0 ? "text-emerald-700" : "text-red-600"}`}>{p.stock > 0 ? "In stock" : "Out of stock"}</p>
-          {p.priceOnRequest ? (
+          {p.priceOnRequest || needsCall ? (
             <div className="mt-4 rounded-2xl bg-neutral-100 p-4 text-sm">
-              <p className="font-semibold">Call or message us for today&apos;s price and availability.</p>
+              <p className="font-semibold">{p.priceOnRequest ? "Call or message us for today's price and availability." : "To order this item now, call or message us."}</p>
               <p className="mt-1">{site.phones} · {site.email}</p>
               <a href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent("Hi, I'd like to know the price of " + p.name)}`} className="mt-3 inline-flex items-center gap-2 rounded-full bg-neutral-900 px-5 py-2 font-semibold text-white hover:bg-neutral-700"><WhatsAppIcon />Enquire on WhatsApp</a>
             </div>
@@ -70,7 +80,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
             <ul className="mt-5 grid gap-2 rounded-2xl bg-neutral-100 p-4 text-sm sm:grid-cols-2">
               <li><b>Delivery:</b> dispatched in 1–2 business days, then 3–7 business days across India</li>
               <li><b>Shipping:</b> {p.price >= site.freeShippingAbove ? "Free on this item" : `Free above ₹${site.freeShippingAbove}, else ₹${site.shippingFee}`}</li>
-              <li><b>Payment:</b> UPI, cards, net banking or Cash on Delivery</li>
+              <li><b>Payment:</b> {payText}</li>
               <li><b>Returns:</b> 7-day replacement for defects</li>
             </ul>
           )}

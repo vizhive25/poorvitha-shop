@@ -1,7 +1,9 @@
 // Minimal Razorpay helpers (server-only). No SDK: just the Orders API over HTTPS + HMAC checks.
 import { createHmac, timingSafeEqual } from "crypto";
 
-export const razorpayEnabled = () => !!(process.env.RAZORPAY_KEY_ID && process.env.RAZORPAY_KEY_SECRET);
+// Set ONLINE_PAYMENTS=off in the hosting settings to hide "Pay online" for visitors (e.g. before Razorpay live approval). Webhooks and refunds keep working.
+export const onlinePaymentsOff = () => (process.env.ONLINE_PAYMENTS ?? "").toLowerCase() === "off";
+export const razorpayEnabled = () => !!(process.env.RAZORPAY_KEY_ID && process.env.RAZORPAY_KEY_SECRET) && !onlinePaymentsOff();
 export const razorpayKeyId = () => process.env.RAZORPAY_KEY_ID ?? "";
 
 const hmac = (secret: string, data: string | Buffer) => createHmac("sha256", secret).update(data).digest("hex");
