@@ -39,7 +39,7 @@ export default async function Products({ searchParams }: { searchParams: Promise
       </form>
       <div className="overflow-x-auto rounded-2xl border bg-white shadow-sm">
         <table className="w-full text-left text-sm">
-          <thead className="bg-slate-50 text-xs uppercase text-slate-500"><tr><th className="p-3">Product</th><th>Price ₹</th><th>Stock</th><th>On request</th><th>Live</th><th></th></tr></thead>
+          <thead className="bg-slate-50 text-xs uppercase text-slate-500"><tr><th className="p-3">Product</th><th>Price ₹</th><th>MRP ₹</th><th>Off</th><th>Stock</th><th>On request</th><th>Live</th><th></th></tr></thead>
           <tbody className="divide-y">
             {rows.map((p) => {
               const img = (JSON.parse(p.images) as string[])[0];
@@ -54,6 +54,8 @@ export default async function Products({ searchParams }: { searchParams: Promise
                     </div>
                   </td>
                   <td><input form={fid} data-pid={p.id} data-field="price" name="price" type="number" min={0} defaultValue={p.price} className={`${inp} w-24`} /></td>
+                  <td><input form={fid} data-pid={p.id} data-field="mrp" name="mrp" type="number" min={0} defaultValue={p.mrp} className={`${inp} w-24`} /></td>
+                  <td className="whitespace-nowrap text-xs text-emerald-700">{!p.priceOnRequest && p.mrp > p.price ? `${Math.round(((p.mrp - p.price) / p.mrp) * 100)}% off` : "–"}</td>
                   <td><input form={fid} data-pid={p.id} data-field="stock" name="stock" type="number" min={0} defaultValue={p.stock} className={`${inp} w-20`} /></td>
                   <td><input form={fid} data-pid={p.id} data-field="priceOnRequest" name="priceOnRequest" type="checkbox" defaultChecked={p.priceOnRequest} /></td>
                   <td><input form={fid} data-pid={p.id} data-field="active" name="active" type="checkbox" defaultChecked={p.active} /></td>
@@ -74,7 +76,7 @@ export default async function Products({ searchParams }: { searchParams: Promise
           {pg < pages && <Link href={qs(pg + 1)} className="rounded border bg-white px-3 py-1">Next →</Link>}
         </div>
       )}
-      <p className="text-xs text-slate-500">Edit as many rows as you like, then press <b>Save all changes</b> at the bottom (it covers the rows on this page). A price of 0 is saved as &ldquo;On request&rdquo;. Deleting removes the product from the shop for good. To hide it temporarily, untick “Live” instead.</p>
+      <p className="text-xs text-slate-500">Edit as many rows as you like, then press <b>Save all changes</b> at the bottom (it covers the rows on this page). Enter the <b>MRP</b> printed on the box to show the crossed-out price and the % off on the shop; leave it equal to the price (or 0) for no discount. The MRP is never lower than the price. A price of 0 is saved as &ldquo;On request&rdquo;. Deleting removes the product from the shop for good. To hide it temporarily, untick “Live” instead.</p>
     </div>
   );
 }

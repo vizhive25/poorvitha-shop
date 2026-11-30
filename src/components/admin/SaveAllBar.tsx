@@ -33,10 +33,10 @@ export default function SaveAllBar({ action }: { action: (fd: FormData) => void 
     return () => { document.removeEventListener("input", read); document.removeEventListener("change", read); window.removeEventListener("beforeunload", warn); };
   }, []);
   function submit() {
-    const rows: { id: number; price: number; stock: number; priceOnRequest: boolean; active: boolean }[] = [];
+    const rows: { id: number; price: number; mrp: number; stock: number; priceOnRequest: boolean; active: boolean }[] = [];
     for (const id of edited) {
       const get = (f: string) => document.querySelector<HTMLInputElement>(`input[data-pid="${id}"][data-field="${f}"]`);
-      rows.push({ id, price: Number(get("price")?.value) || 0, stock: Number(get("stock")?.value) || 0, priceOnRequest: !!get("priceOnRequest")?.checked, active: !!get("active")?.checked });
+      rows.push({ id, price: Number(get("price")?.value) || 0, mrp: Number(get("mrp")?.value) || 0, stock: Number(get("stock")?.value) || 0, priceOnRequest: !!get("priceOnRequest")?.checked, active: !!get("active")?.checked });
     }
     if (!rows.length || !payload.current) return;
     payload.current.value = JSON.stringify(rows);

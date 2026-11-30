@@ -73,7 +73,7 @@ export async function quickUpdate(formData: FormData) {
   const cur = await db.product.findUnique({ where: { id }, select: { mrp: true, slug: true, price: true, stock: true, active: true } });
   await db.product.update({
     where: { id },
-    data: { price, mrp: priceOnRequest ? 0 : Math.max(cur?.mrp ?? 0, price), stock: int(formData.get("stock")), active: formData.get("active") === "on", priceOnRequest },
+    data: { price, mrp: priceOnRequest ? 0 : Math.max(int(formData.get("mrp")), price), stock: int(formData.get("stock")), active: formData.get("active") === "on", priceOnRequest },
   });
   await audit(user, "product quick-edit", cur?.slug ?? String(id), `price ${cur?.price}→${price}, stock ${cur?.stock}→${int(formData.get("stock"))}, live ${cur?.active}→${formData.get("active") === "on"}`);
   revalidatePath("/", "layout");
@@ -83,7 +83,7 @@ export async function quickUpdate(formData: FormData) {
 /** Saves every edited row of the products table in one go. Same rules as quickUpdate, one audit line per product. */
 export async function quickUpdateMany(formData: FormData) {
   const user = await requirePerm("products");
-  let rows: { id?: unknown; price?: unknown; stock?: unknown; priceOnRequest?: unknown; active?: unknown }[] = [];
+  let rows: { id?: unknown; price?: unknown; mrp?: unknown; stock?: unknown; priceOnRequest?: unknown; active?: unknown }[] = [];
   try { const v = JSON.parse(String(formData.get("changes") ?? "[]")); if (Array.isArray(v)) rows = v.slice(0, 200); } catch {}
   let saved = 0;
   for (const r of rows) {
@@ -92,11 +92,12 @@ export async function quickUpdateMany(formData: FormData) {
     const priceIn = Math.min(10_000_000, Math.max(0, Math.round(Number(r.price)) || 0));
     const priceOnRequest = r.priceOnRequest === true || priceIn <= 0; // a price of 0 can never go live as a free product
     const price = priceOnRequest ? 0 : priceIn;
+    const mrpIn = Math.min(10_000_000, Math.max(0, Math.round(Number(r.mrp)) || 0));
     const stock = Math.min(10_000_000, Math.max(0, Math.round(Number(r.stock)) || 0));
     const active = r.active === true;
     const cur = await db.product.findUnique({ where: { id }, select: { mrp: true, slug: true, price: true, stock: true, active: true } });
     if (!cur) continue;
-    await db.product.update({ where: { id }, data: { price, mrp: priceOnRequest ? 0 : Math.max(cur.mrp, price), stock, active, priceOnRequest } });
+    await db.product.update({ where: { id }, data: { price, mrp: priceOnRequest ? 0 : Math.max(mrpIn, price), stock, active, priceOnRequest } });
     await audit(user, "product quick-edit", cur.slug, `price ${cur.price}→${price}, stock ${cur.stock}→${stock}, live ${cur.active}→${active} (batch)`);
     saved++;
   }

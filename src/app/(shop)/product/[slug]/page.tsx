@@ -68,7 +68,8 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           <p className="text-xs font-medium uppercase tracking-widest text-neutral-500">{p.brand}</p>
           <h1 className="mt-1 text-2xl font-extrabold leading-tight tracking-tight md:text-3xl">{p.name}</h1>
           <div className="mt-3 flex items-baseline gap-3"><span className="text-3xl font-extrabold tracking-tight">{p.priceOnRequest ? "Price on request" : inr(p.price)}</span>{off && <><span className="text-neutral-400 line-through">{inr(p.mrp)}</span><span className="rounded-full bg-neutral-900 px-2 py-0.5 text-xs font-semibold text-white">{Math.round(((p.mrp - p.price) / p.mrp) * 100)}% off</span></>}</div>
-          {!p.priceOnRequest && <p className="text-xs text-neutral-500">Inclusive of all taxes</p>}
+          {off && <p className="mt-1 text-sm font-semibold text-emerald-700">You save {inr(p.mrp - p.price)} on the MRP</p>}
+          {!p.priceOnRequest && <p className="text-xs text-neutral-500">{off ? "MRP and price inclusive of all taxes" : "Inclusive of all taxes"}</p>}
           <ul className="mt-4 list-disc space-y-1 pl-5">{p.highlights.map((h) => <li key={h}>{h}</li>)}</ul>
           <p className="mt-4 text-neutral-600">{p.description}</p>
           <p className={`mt-3 text-sm font-medium ${p.stock > 0 ? "text-emerald-700" : "text-red-600"}`}>{p.stock > 0 ? "In stock" : "Out of stock"}</p>
