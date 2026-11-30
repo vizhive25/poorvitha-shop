@@ -3,10 +3,11 @@ import { requirePerm } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { categories } from "@/lib/shop";
 import ConfirmButton from "@/components/admin/ConfirmButton";
-import { deleteProduct, quickUpdate } from "../actions";
+import SaveAllBar from "@/components/admin/SaveAllBar";
+import { deleteProduct, quickUpdate, quickUpdateMany } from "../actions";
 
 export const metadata = { title: "Products" };
-const PAGE = 25;
+const PAGE = 50;
 
 export default async function Products({ searchParams }: { searchParams: Promise<{ q?: string; cat?: string; page?: string; saved?: string; deleted?: string }> }) {
   await requirePerm("products");
@@ -29,7 +30,7 @@ export default async function Products({ searchParams }: { searchParams: Promise
         <h1 className="text-2xl font-bold">Products <span className="text-sm font-normal text-slate-500">({total})</span></h1>
         <div className="flex gap-2"><Link href="/admin/products/bulk" className="rounded-lg border bg-white px-4 py-2 text-sm font-semibold">Bulk update prices</Link><Link href="/admin/products/new" className="rounded-lg bg-indigo-700 px-4 py-2 text-sm font-semibold text-white">+ Add product</Link></div>
       </div>
-      {saved && <p className="rounded bg-green-100 px-3 py-2 text-sm text-green-800">Saved.</p>}
+      {saved && <p className="rounded bg-green-100 px-3 py-2 text-sm text-green-800">{Number(saved) > 1 ? `Saved ${Number(saved)} products.` : "Saved."}</p>}
       {deleted && <p className="rounded bg-slate-200 px-3 py-2 text-sm">Product deleted.</p>}
       <form className="flex flex-wrap gap-2">
         <input name="q" defaultValue={q} placeholder="Search name, brand or slug" className={`${inp} w-64`} />
@@ -52,10 +53,10 @@ export default async function Products({ searchParams }: { searchParams: Promise
                       <div><Link href={`/admin/products/${p.id}`} className="font-medium text-indigo-800 hover:underline">{p.name}</Link><p className="text-xs text-slate-500">{categories.find((c) => c.slug === p.category)?.name ?? p.category}</p></div>
                     </div>
                   </td>
-                  <td><input form={fid} name="price" type="number" min={0} defaultValue={p.price} className={`${inp} w-24`} /></td>
-                  <td><input form={fid} name="stock" type="number" min={0} defaultValue={p.stock} className={`${inp} w-20`} /></td>
-                  <td><input form={fid} name="priceOnRequest" type="checkbox" defaultChecked={p.priceOnRequest} /></td>
-                  <td><input form={fid} name="active" type="checkbox" defaultChecked={p.active} /></td>
+                  <td><input form={fid} data-pid={p.id} data-field="price" name="price" type="number" min={0} defaultValue={p.price} className={`${inp} w-24`} /></td>
+                  <td><input form={fid} data-pid={p.id} data-field="stock" name="stock" type="number" min={0} defaultValue={p.stock} className={`${inp} w-20`} /></td>
+                  <td><input form={fid} data-pid={p.id} data-field="priceOnRequest" name="priceOnRequest" type="checkbox" defaultChecked={p.priceOnRequest} /></td>
+                  <td><input form={fid} data-pid={p.id} data-field="active" name="active" type="checkbox" defaultChecked={p.active} /></td>
                   <td className="space-x-2 whitespace-nowrap pr-3">
                     <form id={fid} action={quickUpdate} className="inline"><input type="hidden" name="id" value={p.id} /><input type="hidden" name="q" value={q} /><button className="rounded bg-slate-900 px-3 py-1 text-xs text-white">Save</button></form>
                     <form action={deleteProduct} className="inline"><input type="hidden" name="id" value={p.id} /><ConfirmButton message="Delete this product permanently? This cannot be undone." className="rounded border border-red-300 px-2 py-1 text-xs text-red-700">Delete</ConfirmButton></form>
@@ -65,6 +66,7 @@ export default async function Products({ searchParams }: { searchParams: Promise
           </tbody>
         </table>
       </div>
+      <SaveAllBar action={quickUpdateMany} />
       {pages > 1 && (
         <div className="flex items-center gap-3 text-sm">
           {pg > 1 && <Link href={qs(pg - 1)} className="rounded border bg-white px-3 py-1">← Prev</Link>}
@@ -72,7 +74,7 @@ export default async function Products({ searchParams }: { searchParams: Promise
           {pg < pages && <Link href={qs(pg + 1)} className="rounded border bg-white px-3 py-1">Next →</Link>}
         </div>
       )}
-      <p className="text-xs text-slate-500">Deleting removes the product from the shop for good. To hide it temporarily, untick “Live” instead.</p>
+      <p className="text-xs text-slate-500">Edit as many rows as you like, then press <b>Save all changes</b> at the bottom (it covers the rows on this page). A price of 0 is saved as &ldquo;On request&rdquo;. Deleting removes the product from the shop for good. To hide it temporarily, untick “Live” instead.</p>
     </div>
   );
 }
