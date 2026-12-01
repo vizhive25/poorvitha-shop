@@ -27,7 +27,7 @@ const posterStrip: PosterStrip = {
 
 // Announcement of a phone that is not on sale yet (poster in public/banners). Remove or turn into a product banner at launch.
 const comingSoon: Slide = {
-  title: "itel A300+", badge: "Coming soon", poster: true, image: "/banners/itel-a300-plus.webp", href: "/category/smartphones", cta: "See itel phones",
+  title: "itel A300+", badge: "Coming soon", poster: true, image: "/banners/itel-a300-plus.webp", href: "/category/smartphones?brand=itel", cta: "See itel phones",
   sub: "Flex your vibe: a 2.01-inch interactive rear screen, 7000 mAh big battery and IP65 anti-drop durability.", from: "#1a0508", to: "#6b1d33",
 };
 
@@ -44,7 +44,8 @@ export default async function Home() {
   const withImg = products.filter((p) => p.images?.length);
   const marquee = withImg.filter((_, i) => i % 2 === 0).slice(0, 24);
   const byCat = (slug: string, n = 12) => products.filter((p) => p.category === slug).slice(0, n);
-  const catImg = (slug: string) => products.find((p) => p.category === slug && p.images?.length)?.images?.[0];
+  const pinned: Record<string, string> = { smartphones: "itel-city-300", "feature-phones": "itel-aqua" }; // category tile pictures chosen by hand
+  const catImg = (slug: string) => (pinned[slug] && bySlug.get(pinned[slug])?.images?.[0]) || products.find((p) => p.category === slug && p.images?.length)?.images?.[0];
 
   const brands = [...products.reduce((m, p) => m.set(p.brand, (m.get(p.brand) ?? 0) + 1), new Map<string, number>())].sort((a, b) => b[1] - a[1]).slice(0, 14);
   const count = (slugs: string[]) => products.filter((p) => slugs.includes(p.category)).length;
