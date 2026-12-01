@@ -39,6 +39,8 @@ export default function Checkout() {
     const rp = new window.Razorpay({
       key: rz.keyId, amount: rz.amount, currency: "INR", name: site.name, description: `Order ${orderId}`, order_id: rz.orderId,
       prefill: { name: rz.name, contact: rz.phone, email: rz.email },
+      // Lock phone (and email, when one was given) to the order, so Razorpay's receipt always goes to the customer who placed it. The UPI app is separate and unaffected.
+      readonly: { contact: true, ...(rz.email ? { email: true } : {}) },
       theme: { color: "#171717" },
       handler: async (resp: { razorpay_order_id: string; razorpay_payment_id: string; razorpay_signature: string }) => {
         try {
