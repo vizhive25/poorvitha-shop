@@ -33,14 +33,16 @@ export default function HeroCarousel({ slides }: { slides: (Slide | PosterStrip)
       <div className="flex transition-transform duration-700 ease-out motion-reduce:transition-none" style={{ transform: `translateX(-${i * 100}%)` }} aria-live={stopped || hover ? "polite" : "off"}>
         {slides.map((s, n) => "strip" in s ? (
           <div key={s.title} className="relative min-h-[460px] min-w-full bg-neutral-950 md:min-h-[440px]" role="group" aria-label={s.title} aria-hidden={n !== i}>
-            <div className="no-scrollbar absolute inset-2 flex snap-x snap-mandatory gap-2 overflow-x-auto md:grid md:grid-cols-4 md:overflow-visible">
+            {/* Every poster is shown whole at the same height: on wide screens each takes a share of the width proportional to its shape,
+                so all four come out equally tall; on phones they swipe sideways at a fixed height. */}
+            <div className="no-scrollbar absolute inset-2 flex snap-x snap-mandatory items-center gap-2 overflow-x-auto md:justify-center md:overflow-visible">
               {s.items.map((p, k) => (
-                <Link key={p.base} href={p.href} tabIndex={n === i ? 0 : -1} aria-label={p.alt} className="relative block h-full w-[82%] shrink-0 snap-center overflow-hidden rounded-2xl bg-neutral-900 md:w-auto">
+                <Link key={p.base} href={p.href} tabIndex={n === i ? 0 : -1} aria-label={p.alt}
+                  style={{ aspectRatio: `${p.w} / ${p.h}`, ["--r" as string]: p.w / p.h }}
+                  className="relative block h-[400px] shrink-0 snap-center overflow-hidden rounded-2xl bg-neutral-900 md:h-auto md:min-w-0 md:flex-[var(--r)_1_0%]">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={`${p.base}-bg.webp`} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full scale-125 object-cover opacity-70 blur-2xl" />
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={`${p.base}-1000.webp`} srcSet={`${p.base}-640.webp 640w, ${p.base}-1000.webp 1000w`} sizes="(min-width: 768px) 25vw, 82vw" alt={p.alt} width={p.w} height={p.h}
-                    loading="eager" fetchPriority={n === 0 && k === 0 ? "high" : undefined} decoding="async" className="absolute inset-0 h-full w-full object-contain" />
+                  <img src={`${p.base}-1000.webp`} srcSet={`${p.base}-640.webp 640w, ${p.base}-1000.webp 1000w`} sizes="(min-width: 768px) 25vw, 380px" alt={p.alt} width={p.w} height={p.h}
+                    loading="eager" fetchPriority={n === 0 && k === 0 ? "high" : undefined} decoding="async" className="absolute inset-0 h-full w-full object-cover" />
                 </Link>
               ))}
             </div>
