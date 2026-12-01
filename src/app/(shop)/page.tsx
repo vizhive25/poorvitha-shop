@@ -31,6 +31,9 @@ const comingSoon: Slide = {
   sub: "Flex your vibe: a 2.01-inch interactive rear screen, 7000 mAh big battery and IP65 anti-drop durability.", from: "#1a0508", to: "#6b1d33",
 };
 
+// Brands with a logo file in public/brands (others show their first letter).
+const brandLogos = new Set(["itel", "ringme", "snexian", "noise", "oraimo", "tecno"]);
+
 export const dynamic = "force-dynamic";
 
 export default async function Home() {
@@ -84,9 +87,11 @@ export default async function Home() {
         <div className="mb-5 flex items-end justify-between"><div><h2 className="text-2xl font-extrabold tracking-tight md:text-3xl">Popular brands</h2><p className="mt-0.5 text-sm text-neutral-500">Genuine products with manufacturer warranty</p></div><Link href="/shop" className="rounded-full border border-neutral-900 px-4 py-1.5 text-sm font-semibold hover:bg-neutral-900 hover:text-white">See all</Link></div>
         <div className="no-scrollbar -mx-4 flex gap-5 overflow-x-auto px-4 pb-1">
           {brands.map(([b]) => (
-            <Link key={b} href={`/shop?brand=${encodeURIComponent(b)}`} className="group flex w-20 shrink-0 flex-col items-center gap-2 text-center">
-              <span className="flex h-16 w-16 items-center justify-center rounded-full bg-neutral-100 text-xl font-extrabold transition group-hover:bg-neutral-900 group-hover:text-white">{b.charAt(0).toUpperCase()}</span>
-              <span className="text-xs font-medium uppercase tracking-wide">{b}</span>
+            <Link key={b} href={`/shop?brand=${encodeURIComponent(b)}`} aria-label={b} className="group flex w-28 shrink-0 flex-col items-center gap-2 text-center">
+              {brandLogos.has(b.toLowerCase())
+                // eslint-disable-next-line @next/next/no-img-element
+                ? <span className="flex h-16 w-28 items-center justify-center rounded-2xl border border-neutral-200 bg-white px-3 transition group-hover:border-neutral-900 group-hover:shadow"><img src={`/brands/${b.toLowerCase()}.webp`} alt={b} loading="lazy" decoding="async" className="max-h-10 w-auto max-w-full object-contain" /></span>
+                : <><span className="flex h-16 w-16 items-center justify-center rounded-full bg-neutral-100 text-xl font-extrabold transition group-hover:bg-neutral-900 group-hover:text-white">{b.charAt(0).toUpperCase()}</span><span className="text-xs font-medium uppercase tracking-wide">{b}</span></>}
             </Link>
           ))}
         </div>
