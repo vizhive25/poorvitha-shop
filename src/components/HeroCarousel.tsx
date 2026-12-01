@@ -33,23 +33,23 @@ export default function HeroCarousel({ slides }: { slides: (Slide | PosterStrip)
       onTouchStart={() => setHover(true)} onTouchEnd={() => setTimeout(() => setHover(false), 8000)}>
       <div className="flex transition-transform duration-700 ease-out motion-reduce:transition-none" style={{ transform: `translateX(-${i * 100}%)` }} aria-live={stopped || hover ? "polite" : "off"}>
         {slides.map((s, n) => "strip" in s ? (
-          <div key={s.title} className="relative min-h-[460px] min-w-full bg-neutral-950 md:min-h-[440px]" role="group" aria-label={s.title} aria-hidden={n !== i}>
+          <div key={s.title} className="relative min-h-[360px] min-w-full bg-neutral-950 md:min-h-[440px]" role="group" aria-label={s.title} aria-hidden={n !== i}>
             {/* Every poster is shown whole at the same height: on wide screens each takes a share of the width proportional to its shape,
                 so all four come out equally tall; on phones they swipe sideways at a fixed height. */}
-            <div className="no-scrollbar absolute inset-2 flex snap-x snap-mandatory items-center gap-2 overflow-x-auto md:justify-center md:overflow-visible">
+            <div className="no-scrollbar absolute inset-2 flex snap-x snap-mandatory items-center gap-2 overflow-x-auto overscroll-x-contain md:justify-center md:overflow-visible">
               {s.items.map((p, k) => (
                 <Link key={p.base} href={p.href} tabIndex={n === i ? 0 : -1} aria-label={p.alt}
                   style={{ aspectRatio: `${p.w} / ${p.h}`, ["--r" as string]: p.w / p.h }}
-                  className="relative block h-[400px] shrink-0 snap-center overflow-hidden rounded-2xl bg-neutral-900 md:h-auto md:min-w-0 md:flex-[var(--r)_1_0%]">
+                  className="relative block h-[336px] shrink-0 snap-center overflow-hidden rounded-2xl bg-neutral-900 md:h-auto md:min-w-0 md:flex-[var(--r)_1_0%]">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={`${p.base}-1000.webp`} srcSet={`${p.base}-640.webp 640w, ${p.base}-1000.webp 1000w`} sizes="(min-width: 768px) 25vw, 380px" alt={p.alt} width={p.w} height={p.h}
-                    loading="eager" fetchPriority={n === 0 && k === 0 ? "high" : undefined} decoding="async" className="absolute inset-0 h-full w-full object-cover" />
+                    loading={n <= 1 && k === 0 ? "eager" : "lazy"} fetchPriority={n === 0 && k === 0 ? "high" : undefined} decoding="async" className="absolute inset-0 h-full w-full object-cover" />
                 </Link>
               ))}
             </div>
           </div>
         ) : (
-          <div key={s.title} className="grid min-w-full items-center gap-4 px-6 py-10 text-white md:grid-cols-2 md:px-14 md:py-14" style={{ background: `linear-gradient(120deg, ${s.from}, ${s.to})` }} aria-hidden={n !== i}>
+          <div key={s.title} className="grid min-w-full items-center gap-4 px-6 py-6 text-white md:grid-cols-2 md:px-14 md:py-14" style={{ background: `linear-gradient(120deg, ${s.from}, ${s.to})` }} aria-hidden={n !== i}>
             <div>
               <p className="text-xs font-semibold uppercase tracking-widest text-white/70">Poorvitha Mobiles</p>
               {s.badge && <span className="mt-3 inline-block rounded-full bg-white px-3 py-1 text-xs font-bold uppercase tracking-wider text-neutral-900">{s.badge}</span>}
@@ -60,8 +60,8 @@ export default function HeroCarousel({ slides }: { slides: (Slide | PosterStrip)
             <div className="flex justify-center">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               {s.poster
-                ? <img src={s.image} alt={s.title} width={512} height={640} decoding="async" loading={n === 0 ? "eager" : "lazy"} fetchPriority={n === 0 ? "high" : undefined} className="h-72 w-auto rounded-2xl object-contain shadow-2xl md:h-[22rem]" />
-                : <img src={s.image} alt="" width={320} height={320} decoding="async" loading={n === 0 ? "eager" : "lazy"} fetchPriority={n === 0 ? "high" : undefined} className="floaty h-56 w-auto object-contain drop-shadow-2xl md:h-80" />}
+                ? <img src={s.image} alt={s.title} width={512} height={640} decoding="async" loading={n === 0 ? "eager" : "lazy"} fetchPriority={n === 0 ? "high" : undefined} className="h-56 w-auto rounded-2xl object-contain shadow-2xl md:h-[22rem]" />
+                : <img src={s.image} alt="" width={320} height={320} decoding="async" loading={n === 0 ? "eager" : "lazy"} fetchPriority={n === 0 ? "high" : undefined} className="floaty h-44 w-auto object-contain drop-shadow-2xl md:h-80" />}
             </div>
           </div>
         ))}

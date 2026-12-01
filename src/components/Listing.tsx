@@ -52,7 +52,7 @@ export default function Listing({ basePath, params, brands, items }: { basePath:
       ) : (
         <>
           <p className="mb-3 text-sm text-neutral-500">Showing {(page - 1) * PAGE_SIZE + 1}–{(page - 1) * PAGE_SIZE + shown.length} of {items.length}</p>
-          <div className="grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-4 xl:grid-cols-5">{shown.map(slim).map((p) => <ProductCard key={p.slug} p={p} />)}</div>
+          <div className="grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">{shown.map(slim).map((p) => <ProductCard key={p.slug} p={p} />)}</div>
           {pages > 1 && (
             <nav aria-label="Pages" className="mt-10 flex flex-wrap items-center justify-center gap-2">
               {page > 1 && <Link href={href({ page: String(page - 1) })} className={pill(false)} rel="prev">← Previous</Link>}
