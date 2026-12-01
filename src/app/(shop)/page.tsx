@@ -8,6 +8,10 @@ import { site } from "@/config/site";
 import { InstagramIcon, MapPinIcon, WhatsAppIcon } from "@/components/Icons";
 
 const slideDefs = [
+  // Single-product banners from the itel India product pages (badge = what the phone is best known for).
+  { slug: "itel-care", badge: "Senior citizen phone", title: "itel Care: one button that brings help", sub: "A dedicated red SOS key alerts 5 contacts, with a magnified display, large lit-up keys, loud box speaker and King Voice that reads out calls and menus.", href: "/product/itel-care", cta: "See itel Care", from: "#2a0a0a", to: "#9a1c1c" },
+  { slug: "itel-aqua", badge: "Waterproof phone", title: "itel Aqua: built for the splash, built for the storm", sub: "IP67 water protection on a feature phone, with AI noise cancellation, Type-C charging, a 1200mAh battery and a bright 2.4-inch display.", href: "/product/itel-aqua", cta: "See itel Aqua", from: "#03162b", to: "#0b5c8f" },
+  { slug: "itel-tough", badge: "Rugged phone", title: "itel Tough: anti-fall 2m protection", sub: "IP54 water and dust resistance, a free shockproof silicone case, a 2,000mAh battery with Type-C charging and a super soundbox for loud calls.", href: "/product/itel-tough", cta: "See itel Tough", from: "#1c1a0a", to: "#6b5a14" },
   { slug: "itel-a100", title: "Military-grade durability, everyday price", sub: "Shop the latest itel smartphones with big batteries and 90Hz displays.", href: "/category/smartphones", cta: "Shop phones", from: "#0a0a0a", to: "#3f3f46" },
   { slug: "itel-unicorn-max", title: "Smartwatches that keep up", sub: "AMOLED screens, Bluetooth calling and fitness tracking from ₹1,299.", href: "/category/smartwatches", cta: "Explore watches", from: "#0a0a0a", to: "#334155" },
   { slug: "itel-buds-ace-anc", title: "Hear more. Hear clearer.", sub: "ANC earbuds and long-life neckbands from itel and Noise.", href: "/category/wireless-audio", cta: "Shop audio", from: "#0a0a0a", to: "#57534e" },
