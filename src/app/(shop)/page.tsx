@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { categories, slim, thumb } from "@/lib/shop";
 import { listProducts } from "@/lib/catalog";
-import HeroCarousel, { PosterSlide, Slide } from "@/components/HeroCarousel";
+import HeroCarousel, { PosterStrip, Slide } from "@/components/HeroCarousel";
 import ProductRow from "@/components/ProductRow";
 import Reveal from "@/components/Reveal";
 import { site } from "@/config/site";
@@ -14,13 +14,16 @@ const slideDefs = [
   { slug: "oraimo-ocd-175cc-100w", title: "Charge faster, tangle-free", sub: "100W cables, 20W chargers and power banks for every device.", href: "/category/chargers-cables", cta: "Shop chargers", from: "#0a0a0a", to: "#3f3f46" },
 ];
 
-// Ringme launch posters shown first in the home banner (files in public/banners). The S180 Pro and S170 Pro are not in the catalogue yet, so they open the Ringme range.
-const posters: PosterSlide[] = [
-  { poster: true, title: "Ringme Bold S26 Ultra", alt: "Ringme Bold S26 Ultra, 4GB/64GB and 6GB/64GB variants, 6.79-inch display, 5000 mAh battery", href: "/product/ringme-17-pro", base: "/banners/ringme-bold-s26-ultra", w: 1199, h: 1312 },
-  { poster: true, title: "Ringme Bold 16 Pro", alt: "Ringme Bold 16 Pro, 6GB RAM and 64GB storage, 6.61-inch display", href: "/product/ringme-bold-s16-android-3-64", base: "/banners/ringme-bold-16-pro", w: 1122, h: 1402 },
-  { poster: true, title: "Ringme Bold S180 Pro", alt: "Ringme Bold S180 Pro, 4GB/64GB and 6GB/64GB variants", href: "/shop?brand=Ringme", base: "/banners/ringme-bold-s180-pro", w: 1086, h: 1448 },
-  { poster: true, title: "Ringme Bold S170 Pro", alt: "Ringme Bold S170 Pro, 4GB/64GB and 6GB/64GB variants", href: "/shop?brand=Ringme", base: "/banners/ringme-bold-s170-pro", w: 1199, h: 1312 },
-];
+// Ringme launch posters, shown together as the first banner (files in public/banners). The S180 Pro and S170 Pro are not in the catalogue yet, so they open the Ringme range.
+const posterStrip: PosterStrip = {
+  strip: true, title: "New launches from Ringme",
+  items: [
+    { alt: "Ringme Bold S26 Ultra, 4GB/64GB and 6GB/64GB variants, 6.79-inch display, 5000 mAh battery", href: "/product/ringme-17-pro", base: "/banners/ringme-bold-s26-ultra", w: 1199, h: 1312 },
+    { alt: "Ringme Bold 16 Pro, 6GB RAM and 64GB storage, 6.61-inch display", href: "/product/ringme-bold-s16-android-3-64", base: "/banners/ringme-bold-16-pro", w: 1122, h: 1402 },
+    { alt: "Ringme Bold S180 Pro, 4GB/64GB and 6GB/64GB variants", href: "/shop?brand=Ringme", base: "/banners/ringme-bold-s180-pro", w: 1086, h: 1448 },
+    { alt: "Ringme Bold S170 Pro, 4GB/64GB and 6GB/64GB variants", href: "/shop?brand=Ringme", base: "/banners/ringme-bold-s170-pro", w: 1199, h: 1312 },
+  ],
+};
 
 export const dynamic = "force-dynamic";
 
@@ -31,7 +34,7 @@ export default async function Home() {
     const p = bySlug.get(d.slug);
     return p?.images?.[0] ? [{ ...d, image: p.images[0] }] : [];
   });
-  const slides = [...posters, ...contentSlides];
+  const slides = [posterStrip, ...contentSlides];
   const withImg = products.filter((p) => p.images?.length);
   const marquee = withImg.filter((_, i) => i % 2 === 0).slice(0, 24);
   const byCat = (slug: string, n = 12) => products.filter((p) => p.category === slug).slice(0, n);

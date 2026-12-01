@@ -5,12 +5,13 @@ import { useEffect, useState } from "react";
 export type Slide = { title: string; sub: string; href: string; cta: string; image: string; from: string; to: string };
 
 /**
- * A ready-made poster (text and phones are part of the picture). Files are public/banners/<base>-640.webp, -1000.webp and a tiny -bg.webp
- * that is blurred behind the poster, so any poster shape fills the banner without being cropped or stretched.
+ * A row of ready-made posters (text and phones are part of each picture). Files are public/banners/<base>-640.webp, -1000.webp and a tiny -bg.webp
+ * that is blurred behind its poster. On wide screens all posters sit side by side and fill the banner; on phones they swipe sideways, one at a time.
  */
-export type PosterSlide = { poster: true; title: string; alt: string; href: string; base: string; w: number; h: number };
+export type PosterItem = { alt: string; href: string; base: string; w: number; h: number };
+export type PosterStrip = { strip: true; title: string; items: PosterItem[] };
 
-export default function HeroCarousel({ slides }: { slides: (Slide | PosterSlide)[] }) {
+export default function HeroCarousel({ slides }: { slides: (Slide | PosterStrip)[] }) {
   const [i, setI] = useState(0);
   const [hover, setHover] = useState(false);    // pointer, touch or keyboard focus is on the banner
   const [stopped, setStopped] = useState(false); // the visitor pressed pause, or prefers reduced motion
@@ -30,15 +31,19 @@ export default function HeroCarousel({ slides }: { slides: (Slide | PosterSlide)
       onFocus={() => setHover(true)} onBlur={() => setHover(false)}
       onTouchStart={() => setHover(true)} onTouchEnd={() => setTimeout(() => setHover(false), 8000)}>
       <div className="flex transition-transform duration-700 ease-out motion-reduce:transition-none" style={{ transform: `translateX(-${i * 100}%)` }} aria-live={stopped || hover ? "polite" : "off"}>
-        {slides.map((s, n) => "poster" in s ? (
-          <div key={s.title} className="relative min-h-[460px] min-w-full overflow-hidden bg-neutral-950 md:min-h-[440px]" aria-hidden={n !== i}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={`${s.base}-bg.webp`} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full scale-125 object-cover opacity-70 blur-2xl" />
-            <Link href={s.href} tabIndex={n === i ? 0 : -1} aria-label={s.alt} className="absolute inset-0 flex items-center justify-center">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={`${s.base}-1000.webp`} srcSet={`${s.base}-640.webp 640w, ${s.base}-1000.webp 1000w`} sizes="(min-width: 768px) 420px, 100vw" alt={s.alt} width={s.w} height={s.h}
-                loading={n === 0 ? "eager" : "lazy"} fetchPriority={n === 0 ? "high" : undefined} decoding="async" className="h-full max-h-full w-auto max-w-full object-contain" />
-            </Link>
+        {slides.map((s, n) => "strip" in s ? (
+          <div key={s.title} className="relative min-h-[460px] min-w-full bg-neutral-950 md:min-h-[440px]" role="group" aria-label={s.title} aria-hidden={n !== i}>
+            <div className="no-scrollbar absolute inset-2 flex snap-x snap-mandatory gap-2 overflow-x-auto md:grid md:grid-cols-4 md:overflow-visible">
+              {s.items.map((p, k) => (
+                <Link key={p.base} href={p.href} tabIndex={n === i ? 0 : -1} aria-label={p.alt} className="relative block h-full w-[82%] shrink-0 snap-center overflow-hidden rounded-2xl bg-neutral-900 md:w-auto">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={`${p.base}-bg.webp`} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full scale-125 object-cover opacity-70 blur-2xl" />
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={`${p.base}-1000.webp`} srcSet={`${p.base}-640.webp 640w, ${p.base}-1000.webp 1000w`} sizes="(min-width: 768px) 25vw, 82vw" alt={p.alt} width={p.w} height={p.h}
+                    loading="eager" fetchPriority={n === 0 && k === 0 ? "high" : undefined} decoding="async" className="absolute inset-0 h-full w-full object-contain" />
+                </Link>
+              ))}
+            </div>
           </div>
         ) : (
           <div key={s.title} className="grid min-w-full items-center gap-4 px-6 py-10 text-white md:grid-cols-2 md:px-14 md:py-14" style={{ background: `linear-gradient(120deg, ${s.from}, ${s.to})` }} aria-hidden={n !== i}>
