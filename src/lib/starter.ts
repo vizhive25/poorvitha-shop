@@ -4,7 +4,7 @@
 import type { PrismaClient } from "@prisma/client";
 
 // Estimated packed weights (grams) per category; edit per product in the admin.
-const WEIGHT: Record<string, number> = { "mobile-phones": 450, smartwatches: 250, "chargers-cables": 150, "wireless-audio": 200, "wired-earphones": 120, "home-kitchen": 3500, "solar-lights": 1500, "smart-gadgets": 800, "speakers-powerbanks": 500 };
+const WEIGHT: Record<string, number> = { "mobile-phones": 450, smartphones: 450, "feature-phones": 250, smartwatches: 250, "chargers-cables": 150, "wireless-audio": 200, "wired-earphones": 120, "home-kitchen": 3500, "solar-lights": 1500, "smart-gadgets": 800, "speakers-powerbanks": 500 };
 
 export async function loadStarterCatalogue(db: PrismaClient): Promise<{ created: number; total: number }> {
   const { products } = await import("../data/products");

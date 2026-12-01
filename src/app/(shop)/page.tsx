@@ -8,7 +8,7 @@ import { site } from "@/config/site";
 import { InstagramIcon, MapPinIcon, WhatsAppIcon } from "@/components/Icons";
 
 const slideDefs = [
-  { slug: "itel-a100", title: "Military-grade durability, everyday price", sub: "Shop the latest itel smartphones with big batteries and 90Hz displays.", href: "/category/mobile-phones", cta: "Shop phones", from: "#0a0a0a", to: "#3f3f46" },
+  { slug: "itel-a100", title: "Military-grade durability, everyday price", sub: "Shop the latest itel smartphones with big batteries and 90Hz displays.", href: "/category/smartphones", cta: "Shop phones", from: "#0a0a0a", to: "#3f3f46" },
   { slug: "itel-unicorn-max", title: "Smartwatches that keep up", sub: "AMOLED screens, Bluetooth calling and fitness tracking from ₹1,299.", href: "/category/smartwatches", cta: "Explore watches", from: "#0a0a0a", to: "#334155" },
   { slug: "itel-buds-ace-anc", title: "Hear more. Hear clearer.", sub: "ANC earbuds and long-life neckbands from itel and Noise.", href: "/category/wireless-audio", cta: "Shop audio", from: "#0a0a0a", to: "#57534e" },
   { slug: "oraimo-ocd-175cc-100w", title: "Charge faster, tangle-free", sub: "100W cables, 20W chargers and power banks for every device.", href: "/category/chargers-cables", cta: "Shop chargers", from: "#0a0a0a", to: "#3f3f46" },
@@ -85,7 +85,7 @@ export default async function Home() {
         </div>
       </Reveal>
 
-      <Reveal><ProductRow title="Latest smartphones" subtitle={sub(["mobile-phones"], "big batteries, honest prices")} href="/category/mobile-phones" items={byCat("mobile-phones")} /></Reveal>
+      <Reveal><ProductRow title="Latest smartphones" subtitle={sub(["smartphones"], "big batteries, honest prices")} href="/category/smartphones" items={byCat("smartphones")} /></Reveal>
 
       <Reveal>
         <div className="overflow-hidden rounded-3xl bg-neutral-950 py-6">
@@ -101,6 +101,7 @@ export default async function Home() {
         </div>
       </Reveal>
 
+      <Reveal><ProductRow title="Feature phones" subtitle={sub(["feature-phones"], "big batteries, loud speakers")} href="/category/feature-phones" items={byCat("feature-phones")} /></Reveal>
       <Reveal><ProductRow title="Smartwatches" subtitle={sub(["smartwatches"], "AMOLED, calling, fitness")} href="/category/smartwatches" items={byCat("smartwatches")} /></Reveal>
       <Reveal><ProductRow title="Audio & earphones" subtitle={sub(["wireless-audio", "wired-earphones"], "earbuds, neckbands, wired")} href="/category/wireless-audio" items={byCat("wireless-audio")} /></Reveal>
       <Reveal><ProductRow title="Home & kitchen" subtitle={sub(["home-kitchen"], "everyday appliances")} href="/category/home-kitchen" items={byCat("home-kitchen")} /></Reveal>

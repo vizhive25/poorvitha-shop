@@ -3,7 +3,7 @@ import { extraProducts } from "./extra";
 import { brandProducts } from "./brands";
 // Seed catalogue based on product types listed at thegadgetcart.com / brand sites.
 // PRICES, MRP & STOCK ARE INDICATIVE – owner must verify before going live.
-import type { Product } from "../lib/shop";
+import { isFeaturePhone, type Product } from "../lib/shop";
 
 const p = (
   slug: string, name: string, brand: string, category: string, price: number, mrpPct: number,
@@ -50,10 +50,13 @@ const rawProducts: Product[] = [
   p("itel-powerbank-t157", "itel Power Bank T157 (10,000 mAh)", "itel", "speakers-powerbanks", 859, 70, ["10,000 mAh", "Multiple outputs", "Compact"], "Carry power with you.", true),
 ];
 
-export const products: Product[] = [
+const allProducts: Product[] = [
   ...extraProducts,
   ...brandProducts,
   ...itelProducts,
   ...rawProducts.map((x) => (images[x.slug] ? { ...x, images: [`/products/${x.slug}.${images[x.slug]}`] } : x)),
 ];
+
+// The data files still say "mobile-phones"; the shop has separate Smartphones and Feature Phones categories.
+export const products: Product[] = allProducts.map((x) => (x.category === "mobile-phones" ? { ...x, category: isFeaturePhone(x.name, x.highlights) ? "feature-phones" : "smartphones" } : x));
 

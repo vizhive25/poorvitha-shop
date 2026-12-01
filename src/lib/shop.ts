@@ -10,10 +10,15 @@ export type Product = {
 };
 
 export const categories: Category[] = [
-  { slug: "mobile-phones", name: "Mobile Phones", blurb: "Smartphones and keypad phones", guide: [
-    "Poorvitha Mobiles sells smartphones and keypad (feature) phones from itel, Ringme and Snexian, with delivery across India from our shop in Bangalore.",
-    "For a smartphone, compare RAM and storage, battery capacity, display size and camera. A keypad phone is a good simple phone for elders or a backup phone, with long battery life, a loud speaker and an easy keypad.",
+  { slug: "smartphones", name: "Smartphones", blurb: "Android smartphones, 4G and 5G", guide: [
+    "Poorvitha Mobiles sells smartphones from itel, Ringme and Snexian, with delivery across India from our shop in Bangalore.",
+    "Compare RAM and storage, battery capacity, display size and camera. More RAM and storage keep apps and photos smooth, and a bigger battery lasts longer between charges.",
     "Phones carry the manufacturer's warranty. You can pay online, or choose Cash on Delivery on smaller orders. Not sure which phone to pick? Call us or message us on WhatsApp.",
+  ] },
+  { slug: "feature-phones", name: "Feature Phones", blurb: "Keypad phones with big batteries", guide: [
+    "Feature (keypad) phones are simple phones for calls and messages. They have long battery life, loud speakers, a torch and FM radio, and are easy to use.",
+    "They suit elders, a backup phone, a work phone or children. Compare battery capacity, display size, dual or multiple SIM slots, Bluetooth and Type-C charging.",
+    "Phones carry a warranty. You can pay online, or choose Cash on Delivery on smaller orders. Not sure which one to pick? Call us or message us on WhatsApp.",
   ] },
   { slug: "smartwatches", name: "Smartwatches", blurb: "Bluetooth calling & fitness watches", guide: [
     "Smartwatches here include Bluetooth calling watches and fitness watches from itel, Oraimo and Noise. They show calls and messages on your wrist and can track steps, heart rate and sleep.",
@@ -46,6 +51,13 @@ export const categories: Category[] = [
     "Choose a power bank whose output matches your phone's charging speed, and check its size and weight if you carry it every day.",
   ] },
 ];
+
+/** The old single "Mobile Phones" category was split in two; its address now goes to Smartphones. */
+export const LEGACY_CATEGORY: Record<string, string> = { "mobile-phones": "smartphones" };
+
+/** Decides whether a phone is a feature (keypad) phone, from its name and features. Used when loading the starter catalogue. */
+export const isFeaturePhone = (name: string, highlights: string[] = []): boolean =>
+  /feature phone|keypad|king voice|flip|circle 1|2165|\bit\d{4}|ace \d|super guru|guru|rock |bravo|bold 777|bold 40k|\bcare\b|tough|muzik|aqua|king signal|power 450|supreme|\br\d{3,4}\b|royal|legend|jumbo|bold z|bold x|\b31\dc|\b316|mini \d|micro \d|bold 70c/i.test(`${name} ${highlights.join(" ")}`);
 
 export const getCategory = (slug: string) => categories.find((c) => c.slug === slug);
 /** Trims a product to what a product card needs, so listing pages don't ship long descriptions to the browser. */
