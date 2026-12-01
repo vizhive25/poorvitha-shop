@@ -25,6 +25,12 @@ const posterStrip: PosterStrip = {
   ],
 };
 
+// Announcement of a phone that is not on sale yet (poster in public/banners). Remove or turn into a product banner at launch.
+const comingSoon: Slide = {
+  title: "itel A300+", badge: "Coming soon", poster: true, image: "/banners/itel-a300-plus.webp", href: "/category/smartphones", cta: "See itel phones",
+  sub: "Flex your vibe: a 2.01-inch interactive rear screen, 7000 mAh big battery and IP65 anti-drop durability.", from: "#1a0508", to: "#6b1d33",
+};
+
 export const dynamic = "force-dynamic";
 
 export default async function Home() {
@@ -34,7 +40,7 @@ export default async function Home() {
     const p = bySlug.get(d.slug);
     return p?.images?.[0] ? [{ ...d, image: p.images[0] }] : [];
   });
-  const slides = [posterStrip, ...contentSlides];
+  const slides = [posterStrip, comingSoon, ...contentSlides];
   const withImg = products.filter((p) => p.images?.length);
   const marquee = withImg.filter((_, i) => i % 2 === 0).slice(0, 24);
   const byCat = (slug: string, n = 12) => products.filter((p) => p.category === slug).slice(0, n);

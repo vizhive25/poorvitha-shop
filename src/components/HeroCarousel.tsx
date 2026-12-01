@@ -2,7 +2,8 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
-export type Slide = { title: string; sub: string; href: string; cta: string; image: string; from: string; to: string };
+// `poster`: the picture is a finished poster (shown whole, rounded, no float). `badge`: small pill above the title, e.g. "Coming soon".
+export type Slide = { title: string; sub: string; href: string; cta: string; image: string; from: string; to: string; badge?: string; poster?: boolean };
 
 /**
  * A row of ready-made posters (text and phones are part of each picture). Files are public/banners/<base>-640.webp, -1000.webp and a tiny -bg.webp
@@ -51,13 +52,16 @@ export default function HeroCarousel({ slides }: { slides: (Slide | PosterStrip)
           <div key={s.title} className="grid min-w-full items-center gap-4 px-6 py-10 text-white md:grid-cols-2 md:px-14 md:py-14" style={{ background: `linear-gradient(120deg, ${s.from}, ${s.to})` }} aria-hidden={n !== i}>
             <div>
               <p className="text-xs font-semibold uppercase tracking-widest text-white/70">Poorvitha Mobiles</p>
+              {s.badge && <span className="mt-3 inline-block rounded-full bg-white px-3 py-1 text-xs font-bold uppercase tracking-wider text-neutral-900">{s.badge}</span>}
               <h2 className="mt-2 text-3xl font-extrabold leading-tight md:text-5xl">{s.title}</h2>
               <p className="mt-3 max-w-md text-white/85">{s.sub}</p>
               <Link href={s.href} tabIndex={n === i ? 0 : -1} className="mt-6 inline-block rounded-full bg-white px-7 py-3 font-semibold text-slate-900 shadow-lg transition hover:scale-105">{s.cta} →</Link>
             </div>
             <div className="flex justify-center">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={s.image} alt="" width={320} height={320} decoding="async" loading={n === 0 ? "eager" : "lazy"} fetchPriority={n === 0 ? "high" : undefined} className="floaty h-56 w-auto object-contain drop-shadow-2xl md:h-80" />
+              {s.poster
+                ? <img src={s.image} alt={s.title} width={512} height={640} decoding="async" loading="lazy" className="h-72 w-auto rounded-2xl object-contain shadow-2xl md:h-[22rem]" />
+                : <img src={s.image} alt="" width={320} height={320} decoding="async" loading={n === 0 ? "eager" : "lazy"} fetchPriority={n === 0 ? "high" : undefined} className="floaty h-56 w-auto object-contain drop-shadow-2xl md:h-80" />}
             </div>
           </div>
         ))}
