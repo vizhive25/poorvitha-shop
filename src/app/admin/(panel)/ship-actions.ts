@@ -45,7 +45,11 @@ export async function shipOrder(formData: FormData) {
     }
     after(() => notifyOrder(cur.orderId, "shipped"));
     const notes: string[] = [];
-    try { notes.push(await requestPickup(cur.shiprocketShipmentId!)); } catch (e) { notes.push(`Pickup not requested: ${(e as Error).message}`); }
+    try { notes.push(await requestPickup(cur.shiprocketShipmentId!)); } catch (e) {
+      // With "Instant pickup" couriers Shiprocket queues the pickup by itself, so our request is answered "Already in Pickup Queue": that is a success, not a problem.
+      const msg = (e as Error).message;
+      notes.push(/already in pickup queue/i.test(msg) ? "Pickup already queued by Shiprocket." : `Pickup not requested: ${msg}`);
+    }
     try { const url = await generateLabel(cur.shiprocketShipmentId!); if (url) await db.order.update({ where: { id }, data: { labelUrl: url } }); } catch (e) { notes.push(`Label not generated: ${(e as Error).message}`); }
     await db.order.update({ where: { id }, data: { notes: `${cur.notes}\n${notes.join(" | ")}`.trim() } });
   } catch (e) {
