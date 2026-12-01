@@ -60,7 +60,7 @@ export default function HeroCarousel({ slides }: { slides: (Slide | PosterStrip)
             <div className="flex justify-center">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               {s.poster
-                ? <img src={s.image} alt={s.title} width={512} height={640} decoding="async" loading="lazy" className="h-72 w-auto rounded-2xl object-contain shadow-2xl md:h-[22rem]" />
+                ? <img src={s.image} alt={s.title} width={512} height={640} decoding="async" loading={n === 0 ? "eager" : "lazy"} fetchPriority={n === 0 ? "high" : undefined} className="h-72 w-auto rounded-2xl object-contain shadow-2xl md:h-[22rem]" />
                 : <img src={s.image} alt="" width={320} height={320} decoding="async" loading={n === 0 ? "eager" : "lazy"} fetchPriority={n === 0 ? "high" : undefined} className="floaty h-56 w-auto object-contain drop-shadow-2xl md:h-80" />}
             </div>
           </div>

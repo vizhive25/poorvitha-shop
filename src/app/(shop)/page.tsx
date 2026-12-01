@@ -40,7 +40,7 @@ export default async function Home() {
     const p = bySlug.get(d.slug);
     return p?.images?.[0] ? [{ ...d, image: p.images[0] }] : [];
   });
-  const slides = [posterStrip, comingSoon, ...contentSlides];
+  const slides = [comingSoon, posterStrip, ...contentSlides];
   const withImg = products.filter((p) => p.images?.length);
   const marquee = withImg.filter((_, i) => i % 2 === 0).slice(0, 24);
   const byCat = (slug: string, n = 12) => products.filter((p) => p.category === slug).slice(0, n);
