@@ -17,7 +17,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!p) return {};
   // Keep the description search-friendly (about 155 characters) instead of pasting every feature.
   const tail = " Buy at Poorvitha Mobiles.";
-  const feats = p.highlights.join(", ");
+  // Full spec lists start with "Model: ..." and make a poor snippet, so the written description is preferred.
+  const feats = p.description && p.description.length >= 40 ? p.description.replace(/.+$/, "") : p.highlights.join(", ");
   const full = `${p.name} – ${feats}.`;
   const description = (full.length + tail.length > 160 ? full.slice(0, 160 - tail.length - 1).replace(/[\s,–-]+\S*$/, "") + "…" : full) + tail;
   const image = p.images?.[0];
@@ -103,7 +104,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
         <section className="mt-10" aria-label="Specifications">
           <h2 className="mb-3 text-xl font-extrabold tracking-tight">Specifications</h2>
           <table className="w-full max-w-3xl overflow-hidden rounded-2xl bg-neutral-100 text-sm"><tbody>
-            {specs.map(([k, v]) => <tr key={k} className="border-b border-white last:border-0"><th scope="row" className="w-2/5 px-4 py-2.5 text-left align-top font-semibold">{k}</th><td className="px-4 py-2.5">{v}</td></tr>)}
+            {specs.map(([k, v], i) => <tr key={k + i} className="border-b border-white last:border-0"><th scope="row" className="w-2/5 px-4 py-2.5 text-left align-top font-semibold">{k}</th><td className="px-4 py-2.5">{v}</td></tr>)}
           </tbody></table>
         </section>
       )}
