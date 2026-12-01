@@ -52,6 +52,9 @@ export default async function Home() {
   const marquee = withImg.filter((_, i) => i % 2 === 0).slice(0, 24);
   const byCat = (slug: string, n = 12) => products.filter((p) => p.category === slug).slice(0, n);
   const pinned: Record<string, string> = { smartphones: "itel-city-300", "feature-phones": "itel-aqua" }; // category tile pictures chosen by hand
+  // Latest smartphones: these two lead the row, then the rest of the range.
+  const lead = ["itel-city-300", "itel-power-80-8-128"].map((x) => bySlug.get(x)).filter((p): p is NonNullable<typeof p> => !!p && p.category === "smartphones");
+  const firstSmartphones = [...lead, ...byCat("smartphones", 14).filter((p) => !lead.some((l) => l.slug === p.slug))].slice(0, 12);
   const catImg = (slug: string) => (pinned[slug] && bySlug.get(pinned[slug])?.images?.[0]) || products.find((p) => p.category === slug && p.images?.length)?.images?.[0];
 
   const brands = [...products.reduce((m, p) => m.set(p.brand, (m.get(p.brand) ?? 0) + 1), new Map<string, number>())].sort((a, b) => b[1] - a[1]).slice(0, 14);
@@ -101,7 +104,7 @@ export default async function Home() {
         </div>
       </Reveal>
 
-      <Reveal><ProductRow title="Latest smartphones" subtitle={sub(["smartphones"], "big batteries, honest prices")} href="/category/smartphones" items={byCat("smartphones")} /></Reveal>
+      <Reveal><ProductRow title="Latest smartphones" subtitle={sub(["smartphones"], "big batteries, honest prices")} href="/category/smartphones" items={firstSmartphones} /></Reveal>
 
       <Reveal>
         <div className="overflow-hidden rounded-3xl bg-neutral-950 py-6">
