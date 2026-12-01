@@ -31,7 +31,7 @@ const posterStrip: PosterStrip = {
 
 // Announcement of a phone that is not on sale yet (poster in public/banners). Remove or turn into a product banner at launch.
 const comingSoon: Slide = {
-  title: "itel A300+", badge: "Coming soon", poster: true, image: "/banners/itel-a300-plus.webp", href: "/category/smartphones?brand=itel", cta: "See itel phones",
+  title: "itel A300+", badge: "Coming soon", poster: true, image: "/banners/itel-a300-plus.webp", href: "/product/itel-a300-plus", cta: "See itel A300+",
   sub: "Flex your vibe: a 2.01-inch interactive rear screen, 7000 mAh big battery and IP65 anti-drop durability.", from: "#1a0508", to: "#6b1d33",
 };
 
